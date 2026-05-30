@@ -1,29 +1,40 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../core/app_routes.dart';
 import '../core/app_theme.dart';
-import '../models/product.dart';
+import '../models/product_model.dart';
 import '../providers/wishlist_provider.dart';
+import 'product_image.dart';
 
 class ProductCard extends StatelessWidget {
-  final Product product;
+  final ProductModel product;
   final bool compact;
   const ProductCard({super.key, required this.product, this.compact = false});
 
   @override
   Widget build(BuildContext context) {
     final wish = context.watch<WishlistProvider>();
+    final user = FirebaseAuth.instance.currentUser;
 
     if (compact) {
       return GestureDetector(
-        onTap: () => Navigator.pushNamed(context, AppRoutes.productDetails, arguments: product),
+        onTap: () => Navigator.pushNamed(
+          context,
+          AppRoutes.productDetails,
+          arguments: product,
+        ),
         child: Container(
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(10),
             boxShadow: [
-              BoxShadow(color: Colors.black.withOpacity(.10), blurRadius: 7, offset: const Offset(0, 4)),
+              BoxShadow(
+                color: Colors.black.withValues(alpha: .10),
+                blurRadius: 7,
+                offset: const Offset(0, 4),
+              ),
             ],
           ),
           clipBehavior: Clip.antiAlias,
@@ -32,18 +43,34 @@ class ProductCard extends StatelessWidget {
               Positioned.fill(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(8, 18, 8, 8),
-                  child: Image.asset(product.image, fit: BoxFit.contain),
+                  child: ProductImage(
+                    imageUrl: product.imageUrl,
+                    fit: BoxFit.contain,
+                    alignment: Alignment.center,
+                  ),
                 ),
               ),
               Positioned(
                 top: 6,
                 right: 6,
-                child: InkWell(
-                  onTap: () => wish.toggle(product.id),
-                  child: Icon(
-                    wish.contains(product.id) ? Icons.favorite : Icons.favorite_border,
-                    color: AppTheme.primary,
-                    size: 22,
+                child: Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    onTap: () => _toggleWishlist(context, wish, user),
+                    customBorder: const CircleBorder(),
+                    child: SizedBox(
+                      width: 42,
+                      height: 42,
+                      child: Center(
+                        child: Icon(
+                          wish.contains(product.id)
+                              ? Icons.favorite
+                              : Icons.favorite_border,
+                          color: AppTheme.primary,
+                          size: 22,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -54,13 +81,21 @@ class ProductCard extends StatelessWidget {
     }
 
     return GestureDetector(
-      onTap: () => Navigator.pushNamed(context, AppRoutes.productDetails, arguments: product),
+      onTap: () => Navigator.pushNamed(
+        context,
+        AppRoutes.productDetails,
+        arguments: product,
+      ),
       child: Container(
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(12),
           boxShadow: [
-            BoxShadow(color: Colors.black.withOpacity(.10), blurRadius: 7, offset: const Offset(0, 4)),
+            BoxShadow(
+              color: Colors.black.withValues(alpha: .10),
+              blurRadius: 7,
+              offset: const Offset(0, 4),
+            ),
           ],
         ),
         clipBehavior: Clip.antiAlias,
@@ -72,19 +107,25 @@ class ProductCard extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  Image.asset(product.image, fit: BoxFit.cover),
+                  ProductImage(imageUrl: product.imageUrl, fit: BoxFit.cover),
                   Positioned(
                     top: 8,
                     right: 8,
-                    child: InkWell(
-                      onTap: () => wish.toggle(product.id),
-                      child: CircleAvatar(
-                        radius: 18,
-                        backgroundColor: Colors.white,
-                        child: Icon(
-                          wish.contains(product.id) ? Icons.favorite : Icons.favorite_border,
-                          color: AppTheme.primary,
-                          size: 20,
+                    child: Material(
+                      color: Colors.transparent,
+                      child: InkWell(
+                        onTap: () => _toggleWishlist(context, wish, user),
+                        customBorder: const CircleBorder(),
+                        child: CircleAvatar(
+                          radius: 18,
+                          backgroundColor: Colors.white,
+                          child: Icon(
+                            wish.contains(product.id)
+                                ? Icons.favorite
+                                : Icons.favorite_border,
+                            color: AppTheme.primary,
+                            size: 20,
+                          ),
                         ),
                       ),
                     ),
@@ -103,7 +144,10 @@ class ProductCard extends StatelessWidget {
                       product.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                     const SizedBox(height: 8),
                     Row(
@@ -111,11 +155,20 @@ class ProductCard extends StatelessWidget {
                         Expanded(
                           child: Text(
                             'Rs : ${product.price.toStringAsFixed(2)}',
-                            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+                            style: const TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                         ),
                         const Icon(Icons.star, color: Colors.amber, size: 15),
-                        Text(' ${product.rating}', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                        Text(
+                          ' ${product.displayRating.toStringAsFixed(1)}',
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
                       ],
                     ),
                     const Spacer(),
@@ -125,7 +178,10 @@ class ProductCard extends StatelessWidget {
                           margin: const EdgeInsets.only(right: 7),
                           height: 16,
                           width: 16,
-                          decoration: BoxDecoration(color: c, shape: BoxShape.circle),
+                          decoration: BoxDecoration(
+                            color: c,
+                            shape: BoxShape.circle,
+                          ),
                         );
                       }).toList(),
                     ),
@@ -137,5 +193,28 @@ class ProductCard extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Future<void> _toggleWishlist(
+    BuildContext context,
+    WishlistProvider wish,
+    User? user,
+  ) async {
+    if (user == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please login to save wishlist items')),
+      );
+      Navigator.pushNamed(context, AppRoutes.login);
+      return;
+    }
+
+    try {
+      await wish.toggle(product.id, userId: user.uid);
+    } catch (e) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Unable to update wishlist: $e')),
+      );
+    }
   }
 }

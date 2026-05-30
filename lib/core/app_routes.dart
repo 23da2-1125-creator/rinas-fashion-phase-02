@@ -11,4 +11,13 @@ class AppRoutes {
   static const success = '/success';
   static const search = '/search';
   static const wishlist = '/wishlist';
+  static const profile = '/profile';
+  static const notifications = '/notifications';
+  static const editProfile = '/edit-profile';
+  static const addresses = '/addresses';
+  static const orders = '/orders';
+  static const orderDetails = '/order-details';
+  static const payments = '/payments';
+  static const coupons = '/coupons';
+  static const supportInfo = '/support-info';
 }

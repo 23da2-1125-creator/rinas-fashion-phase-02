@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "972151733912",
+    "project_id": "rinas-fashion-phase1",
+    "storage_bucket": "rinas-fashion-phase1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:972151733912:android:8d51de8214fc17bb151aed",
+        "android_client_info": {
+          "package_name": "com.example.rinas_fashion_phase1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDSGrw-_ApPgwrGmvum5x7bkPuxu9wkClo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -11,6 +11,15 @@ dependencies:
     sdk: flutter
   provider: ^6.1.2
   cupertino_icons: ^1.0.8
+  firebase_core: ^4.9.0
+  firebase_auth: ^6.5.1
+  cloud_firestore: ^6.4.1
+  firebase_storage: ^13.4.1
+  image_picker: ^1.1.2
+  image_cropper: ^9.1.0
+  crop_your_image: ^2.0.0
+  cached_network_image: ^3.4.1
+  image: ^4.8.0
 
 dev_dependencies:
   flutter_test:
@@ -20,10 +29,22 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/images/
+    - assets/categories/
     - assets/images/logo/
     - assets/images/onboarding/
     - assets/images/products/
+    - assets/products/women_dress/
+    - assets/products/men_shirt/
+    - assets/banners/
+    - assets/images/products/women/
+    - assets/images/products/men/
+    - assets/images/products/kids/
+    - assets/images/products/shoes/
+    - assets/images/products/bags/
+    - assets/images/products/watches/
+    - assets/images/products/accessories/
+    - assets/images/categories/
     - assets/images/banners/
-
     - assets/images/profile/
     - assets/images/ui/

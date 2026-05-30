@@ -6,6 +6,7 @@ import '../data/demo_data.dart';
 import '../widgets/app_button.dart';
 import '../widgets/app_text_field.dart';
 import '../widgets/background_scaffold.dart';
+import '../services/auth_service.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -27,7 +28,24 @@ class _LoginScreenState extends State<LoginScreen> {
 
   void _submit() {
     if (_formKey.currentState!.validate()) {
+      _login();
+    }
+  }
+
+  bool _loading = false;
+
+  Future<void> _login() async {
+    setState(() => _loading = true);
+    try {
+      await AuthService.instance
+          .loginUser(email: _email.text.trim(), password: _password.text);
+      if (!mounted) return;
       Navigator.pushReplacementNamed(context, AppRoutes.main);
+    } catch (e) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.toString())));
+    } finally {
+      if (mounted) setState(() => _loading = false);
     }
   }
 
@@ -46,12 +64,14 @@ class _LoginScreenState extends State<LoginScreen> {
               const SizedBox(height: 12),
               Image.asset(DemoData.logo, height: logoHeight),
               const SizedBox(height: 10),
-              const Text('Welcome Back!', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900)),
+              const Text('Welcome Back!',
+                  style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900)),
               const SizedBox(height: 8),
               const Text(
                 'Login to continue shopping\nyour favorite style.',
                 textAlign: TextAlign.center,
-                style: TextStyle(color: AppTheme.muted, fontSize: 16, height: 1.35),
+                style: TextStyle(
+                    color: AppTheme.muted, fontSize: 16, height: 1.35),
               ),
               const SizedBox(height: 24),
               AppTextField(
@@ -59,7 +79,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 hint: 'Email Address',
                 icon: Icons.email_outlined,
                 keyboardType: TextInputType.emailAddress,
-                validator: (v) => v != null && v.contains('@') ? null : 'Enter a valid email',
+                validator: (v) =>
+                    v != null && v.contains('@') ? null : 'Enter a valid email',
               ),
               const SizedBox(height: 16),
               AppTextField(
@@ -67,17 +88,21 @@ class _LoginScreenState extends State<LoginScreen> {
                 hint: 'Password',
                 icon: Icons.lock_outline,
                 obscure: true,
-                validator: (v) => v != null && v.length >= 6 ? null : 'Minimum 6 characters',
+                validator: (v) =>
+                    v != null && v.length >= 6 ? null : 'Minimum 6 characters',
               ),
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
                   onPressed: () {},
-                  child: const Text('Forgot Password?', style: TextStyle(color: AppTheme.primary)),
+                  child: const Text('Forgot Password?',
+                      style: TextStyle(color: AppTheme.primary)),
                 ),
               ),
               const SizedBox(height: 6),
-              AppButton(text: 'Login', onPressed: _submit),
+              AppButton(
+                  text: _loading ? 'Logging in...' : 'Login',
+                  onPressed: _loading ? null : _submit),
               const SizedBox(height: 24),
               const _DividerText(text: 'or continue with'),
               const SizedBox(height: 18),
@@ -97,10 +122,12 @@ class _LoginScreenState extends State<LoginScreen> {
                 children: [
                   const Text('Don’t have an account? '),
                   GestureDetector(
-                    onTap: () => Navigator.pushNamed(context, AppRoutes.register),
+                    onTap: () =>
+                        Navigator.pushNamed(context, AppRoutes.register),
                     child: const Text(
                       'Create Account',
-                      style: TextStyle(color: AppTheme.primary, fontWeight: FontWeight.w800),
+                      style: TextStyle(
+                          color: AppTheme.primary, fontWeight: FontWeight.w800),
                     ),
                   ),
                 ],
@@ -138,6 +165,8 @@ class _Social extends StatelessWidget {
   Widget build(BuildContext context) => CircleAvatar(
         radius: 26,
         backgroundColor: Colors.white,
-        child: Icon(icon, size: 28, color: icon == Icons.facebook ? Colors.blue : Colors.black),
+        child: Icon(icon,
+            size: 28,
+            color: icon == Icons.facebook ? Colors.blue : Colors.black),
       );
 }

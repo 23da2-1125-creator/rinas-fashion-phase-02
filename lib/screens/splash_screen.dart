@@ -11,22 +11,36 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 900))..forward();
+class _SplashScreenState extends State<SplashScreen>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+      vsync: this, duration: const Duration(milliseconds: 900))
+    ..forward();
+  Timer? _timer;
+
   @override
   void initState() {
     super.initState();
-    Timer(const Duration(milliseconds: 1700), () => Navigator.pushReplacementNamed(context, AppRoutes.onboarding));
+    _timer = Timer(const Duration(milliseconds: 1700), () {
+      if (!mounted) return;
+      Navigator.pushReplacementNamed(context, AppRoutes.onboarding);
+    });
   }
+
   @override
-  void dispose() { _controller.dispose(); super.dispose(); }
+  void dispose() {
+    _timer?.cancel();
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return BackgroundScaffold(
       child: Center(
         child: ScaleTransition(
-          scale: CurvedAnimation(parent: _controller, curve: Curves.easeOutBack),
+          scale:
+              CurvedAnimation(parent: _controller, curve: Curves.easeOutBack),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [

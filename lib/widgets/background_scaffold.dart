@@ -25,7 +25,7 @@ class BackgroundScaffold extends StatelessWidget {
           fit: BoxFit.cover,
           alignment: Alignment.center,
         ),
-        Container(color: Colors.white.withOpacity(.06)),
+        Container(color: Colors.white.withValues(alpha: .06)),
         ResponsivePage(
           padding: contentPadding,
           child: child,

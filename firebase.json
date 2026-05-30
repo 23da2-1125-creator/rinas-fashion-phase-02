@@ -1,0 +1,29 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "rinas-fashion-phase1",
+          "appId": "1:972151733912:android:8d51de8214fc17bb151aed",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "rinas-fashion-phase1",
+          "configurations": {
+            "android": "1:972151733912:android:8d51de8214fc17bb151aed",
+            "ios": "1:972151733912:ios:85dfe9faff06ba74151aed",
+            "macos": "1:972151733912:ios:85dfe9faff06ba74151aed",
+            "web": "1:972151733912:web:0d4a0f645e707c20151aed",
+            "windows": "1:972151733912:web:a6c238857e514468151aed"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "rinas-fashion-firestore-seed",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local Firestore seed script for Rinas Fashion Phase 2 products.",
+  "main": "seed_products.js",
+  "scripts": {
+    "seed": "node seed_products.js"
+  }
+}

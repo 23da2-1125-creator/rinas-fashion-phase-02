@@ -52,12 +52,14 @@ class _MainShellState extends State<MainShell> {
                 ),
                 NavigationRailDestination(
                   icon: Icon(Icons.grid_view_rounded),
-                  selectedIcon: Icon(Icons.grid_view_rounded, color: AppTheme.primary),
+                  selectedIcon:
+                      Icon(Icons.grid_view_rounded, color: AppTheme.primary),
                   label: Text('Products'),
                 ),
                 NavigationRailDestination(
                   icon: Icon(Icons.shopping_cart_outlined),
-                  selectedIcon: Icon(Icons.shopping_cart, color: AppTheme.primary),
+                  selectedIcon:
+                      Icon(Icons.shopping_cart, color: AppTheme.primary),
                   label: Text('Cart'),
                 ),
                 NavigationRailDestination(
@@ -83,7 +85,7 @@ class _MainShellState extends State<MainShell> {
           borderRadius: BorderRadius.circular(28),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(.12),
+              color: Color.fromRGBO(0, 0, 0, 0.12),
               blurRadius: 20,
               offset: const Offset(0, 8),
             ),
@@ -104,7 +106,8 @@ class _MainShellState extends State<MainShell> {
             ),
             NavigationDestination(
               icon: Icon(Icons.grid_view_rounded),
-              selectedIcon: Icon(Icons.grid_view_rounded, color: AppTheme.primary),
+              selectedIcon:
+                  Icon(Icons.grid_view_rounded, color: AppTheme.primary),
               label: 'Products',
             ),
             NavigationDestination(
